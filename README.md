@@ -12,3 +12,8 @@ Hafta sonu / hafta içi durumu.
 
 ## Etik ve YZ Kullanımı
 Bu projede kod ve arayüz oluşturulurken yapay zekâ desteği alınmıştır. Gizli anahtar veya kişisel veri içermez.
+
+## Özellikler
+- Mobil uyumlu arayüz
+- Eksik kar verisi otomatik tamamlama
+- Anlık ziyaretçi tahmini
