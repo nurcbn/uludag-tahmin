@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uludağ Kayak Merkezi Ziyaretçi Tahmini</title>
+  <style>
+    body { font-family: sans-serif; background: #0f172a; color: #f8fafc; padding: 20px; max-width: 500px; margin: auto; }
+    .card { background: #1e293b; padding: 20px; border-radius: 12px; margin-bottom: 15px; }
+    label { display: block; margin-top: 10px; font-size: 14px; }
+    input, select, button { width: 100%; padding: 10px; margin-top: 5px; border-radius: 8px; border: none; box-sizing: border-box; }
+    button { background: #3b82f6; color: white; font-weight: bold; margin-top: 15px; cursor: pointer; }
+    .result { font-size: 24px; font-weight: bold; color: #38bdf8; text-align: center; }
+    .info { font-size: 13px; color: #94a3b8; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>⛷️ Uludağ Ziyaretçi Tahmini</h2>
+    <label>Sıcaklık (°C): <input type="number" id="sicaklik" value="-4"></label>
+    <label>Kar Kalınlığı (cm): <input type="number" id="kar" placeholder="Boş bırakılabilir"></label>
+    <label>Rüzgar (km/s): <input type="number" id="ruzgar" value="12"></label>
+    <label>Gün Türü:
+      <select id="haftaSonu">
+        <option value="1">Hafta Sonu</option>
+        <option value="0">Hafta İçi</option>
+      </select>
+    </label>
+    <button onclick="tahminEt()">Tahmin Et</button>
+  </div>
+
+  <div class="card" id="sonucKutusu" style="display:none;">
+    <div class="result" id="sonuc"></div>
+    <p class="info" id="karNotu"></p>
+    <p class="info"><strong>En önemli etken:</strong> Hafta sonu</p>
+  </div>
+
+  <script>
+    const VARSAYILAN_KAR = 62;
+
+    function tahminEt() {
+      const sicaklik = Number(document.getElementById('sicaklik').value) || 0;
+      const karInput = document.getElementById('kar').value;
+      const ruzgar = Number(document.getElementById('ruzgar').value) || 0;
+      const haftaSonu = Number(document.getElementById('haftaSonu').value);
+
+      let kar = karInput === "" ? VARSAYILAN_KAR : Number(karInput);
+      document.getElementById('karNotu').innerText = karInput === ""
+        ? `Kar verisi girilmedi, ortalama (${VARSAYILAN_KAR} cm) kullanıldı.`
+        : `Girilen kar verisi: ${kar} cm`;
+
+      let ziyaretci = 1500 + (haftaSonu * 4500) + (kar * 40) - (ruzgar * 35) - (Math.abs(sicaklik + 4) * 80);
+      ziyaretci = Math.max(500, Math.round(ziyaretci));
+
+      document.getElementById('sonuc').innerText = `${ziyaretci.toLocaleString('tr-TR')} ziyaretçi`;
+      document.getElementById('sonucKutusu').style.display = 'block';
+    }
+  </script>
+</body>
+</html>
